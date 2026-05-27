@@ -6,6 +6,8 @@
 
 **Iosevka** \[ˌjɔˈseβ.kʰa\] is an *open-source*, *sans-serif* + *slab-serif*, *monospace* + *quasi‑proportional* typeface family, designed for *writing code*, using in *terminals*, and preparing *technical documents*.
 
+**This is a customized version by Kynson Szetau**
+
 ## Installation
 
 ### Installing from GitHub Releases
