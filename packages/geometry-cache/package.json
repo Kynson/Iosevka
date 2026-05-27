@@ -6,7 +6,7 @@
     ".": "./src/index.mjs"
   },
   "dependencies": {
-    "@iosevka/geometry": "34.6.1",
+    "@iosevka/geometry": "workspace:34.6.1",
     "@msgpack/msgpack": "^3.1.3"
   }
 }

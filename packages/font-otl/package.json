@@ -6,8 +6,8 @@
     ".": "./lib/index.mjs"
   },
   "dependencies": {
-    "@iosevka/font-glyphs": "34.6.1",
-    "@iosevka/glyph": "34.6.1",
+    "@iosevka/font-glyphs": "workspace:34.6.1",
+    "@iosevka/glyph": "workspace:34.6.1",
     "toposort": "^2.0.2"
   }
 }

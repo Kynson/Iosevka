@@ -9,6 +9,6 @@
     "./metric-override": "./src/metric-override.mjs"
   },
   "dependencies": {
-    "@iosevka/util": "34.6.1"
+    "@iosevka/util": "workspace:34.6.1"
   }
 }

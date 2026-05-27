@@ -9,6 +9,6 @@
     "./relation": "./src/relation.mjs"
   },
   "dependencies": {
-    "@iosevka/geometry": "34.6.1"
+    "@iosevka/geometry": "workspace:34.6.1"
   }
 }

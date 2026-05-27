@@ -16,7 +16,7 @@
     "./encoding": "./src/encoding.mjs"
   },
   "dependencies": {
-    "@iosevka/util": "34.6.1",
+    "@iosevka/util": "workspace:34.6.1",
     "spiro": "^3.0.1",
     "typo-geom": "^0.20.1"
   }

@@ -6,6 +6,6 @@
     ".": "./src/index.mjs"
   },
   "dependencies": {
-    "@iosevka/data-export": "34.6.1"
+    "@iosevka/data-export": "workspace:34.6.1"
   }
 }

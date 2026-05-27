@@ -8,9 +8,9 @@
     "./spiro-kit": "./src/spiro-kit.mjs"
   },
   "dependencies": {
-    "@iosevka/geometry": "34.6.1",
-    "@iosevka/glyph": "34.6.1",
-    "@iosevka/util": "34.6.1",
+    "@iosevka/geometry": "workspace:34.6.1",
+    "@iosevka/glyph": "workspace:34.6.1",
+    "@iosevka/util": "workspace:34.6.1",
     "typo-geom": "^0.20.1"
   }
 }

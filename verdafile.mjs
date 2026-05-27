@@ -114,14 +114,20 @@ const ToolPackagesJsons = computed("env::tool-packages-jsons", target =>
 );
 
 const DependenciesFor = computed.make(
-	pakcageJsonPath => `env::dependencies-for::${pakcageJsonPath}`,
-	async (target, pakcageJsonPath) => {
-		const [pjf] = await target.need(sfu(pakcageJsonPath));
+	(packageJsonPath) => `env::dependencies-for::${packageJsonPath}`,
+	async (target, packageJsonPath) => {
+		const [pjf] = await target.need(sfu(packageJsonPath));
 		const pj = JSON.parse(await FS.promises.readFile(pjf.full, "utf-8"));
 		const subGoals = [];
 		for (const pkgName in pj.dependencies) {
 			if (/^@iosevka/.test(pkgName)) continue;
-			subGoals.push(InstalledVersion(pkgName, pj.dependencies[pkgName]));
+			subGoals.push(
+				InstalledVersion(
+					packageJsonPath,
+					pkgName,
+					pj.dependencies[pkgName],
+				),
+			);
 		}
 		const [actual] = await target.need(subGoals);
 		return actual;
@@ -129,10 +135,17 @@ const DependenciesFor = computed.make(
 );
 
 const InstalledVersion = computed.make(
-	(pkg, required) => `env::installed-version::${pkg}::${required}`,
-	async (target, pkg, required) => {
-		const [pj] = await target.need(sfu(`node_modules/${pkg}/package.json`));
-		const depPkg = JSON.parse(await FS.promises.readFile(pj.full));
+	(packageJsonPath, pkg, required) =>
+		`env::installed-version::${packageJsonPath}::${pkg}::${required}`,
+	async (target, packageJsonPath, pkg, required) => {
+		const path = Path.resolve(
+			Path.dirname(packageJsonPath),
+			"node_modules",
+			pkg,
+			"package.json",
+		);
+		const [pj] = await target.need(sfu(path));
+		const depPkg = JSON.parse(await FS.promises.readFile(pj.full, "utf-8"));
 		if (!semver.satisfies(depPkg.version, required)) {
 			fail(
 				`Package version for ${pkg} is outdated:`,
